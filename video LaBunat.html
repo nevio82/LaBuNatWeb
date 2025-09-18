@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video con Loghi Sopra</title>
+<style>
+body {
+    margin: 0;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #333333; /* grigio scuro */
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    flex-direction: column; /* loghi sopra il video */
+    align-items: center;
+    gap: 20px;
+    width: 90%;
+    max-width: 800px;
+}
+
+/* riga dei loghi */
+.loghi-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center; /* centra i loghi */
+    gap: 30px; /* spazio maggiore tra i loghi */
+}
+
+/* dimensioni loghi aumentate */
+.logo, .salame {
+    width: 150px; /* aumentato da 120px */
+    max-width: 45%;
+    height: auto;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* rapporto 16:9 */
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Responsive: riduci leggermente i loghi ma rimangono grandi e affiancati */
+@media (max-width: 600px) {
+    .logo, .salame {
+        width: 55%;
+        max-width: 140px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Riga dei loghi sopra il video -->
+    <div class="loghi-row">
+        <img class="logo" src="https://www.labunat.com/wp-content/uploads/2018/07/Logo-labunat.png" alt="Logo Labunat">
+        <img class="salame" src="https://static.wixstatic.com/media/35a2ed_5b2fdff10ac1428e9b2b6f750f06a33b~mv2.png/v1/fill/w_1008,h_420,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20SALAME%20ORIZZONTALE%202024.png" alt="Logo Salame Orizzontale 2024">
+    </div>
+    
+    <!-- Video sotto i loghi -->
+    <div class="video-wrapper">
+        <iframe 
+            src="https://share.synthesia.io/embeds/videos/e6291b31-56b6-49ec-9297-7ee41df0a786" 
+            loading="lazy" 
+            title="Synthesia video player" 
+            allowfullscreen 
+            allow="encrypted-media; fullscreen;">
+        </iframe>
+    </div>
+</div>
+
+</body>
+</html>
